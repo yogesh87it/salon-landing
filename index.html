@@ -1,378 +1,728 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lush Bloom Salon | Goa</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
-      rel="stylesheet"
-    />
+<head>
 
-    <style>
-      :root {
-        --primary-green: #2d4f3c;
-        --accent-gold: #c5a059;
-        --light-beige: #f9f7f2;
-        --text-dark: #333;
-        --white: #ffffff;
-        --whatsapp-green: #25d366;
-      }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      body {
-        font-family: "Poppins", sans-serif;
-        line-height: 1.6;
-        color: var(--text-dark);
-        scroll-behavior: smooth;
-        background: var(--white);
-      }
+<title>Lush Bloom Salon</title>
 
-      /* Floating WhatsApp */
-      .floating-wa {
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        background: var(--whatsapp-green);
-        color: white;
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 24px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        z-index: 9999;
-        text-decoration: none;
-        transition: 0.3s;
-      }
-      .floating-wa:hover {
-        transform: scale(1.1);
-      }
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-      header {
-        background-color: var(--white);
-        padding: 1rem 5%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-      }
+<style>
 
-      .logo {
-        font-family: "Playfair Display", serif;
-        font-size: 1.5rem;
-        color: var(--primary-green);
-        text-decoration: none;
-        font-weight: 700;
-      }
+/* ===============================
+COLOR SYSTEM
+=============================== */
 
-      .btn-book {
-        background-color: var(--accent-gold);
-        color: white;
-        padding: 0.7rem 1.6rem;
-        border-radius: 50px;
-        text-decoration: none;
-        font-weight: 600;
-        transition: 0.3s;
-        display: inline-block;
-        border: none;
-        cursor: pointer;
-      }
-      .btn-book:hover {
-        background-color: var(--primary-green);
-        transform: translateY(-2px);
-      }
+:root {
 
-      /* Hero */
-      .hero {
-        background:
-          linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-          url("https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1350&q=80");
-        background-size: cover;
-        background-position: center;
-        height: 70vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        color: white;
-      }
-      .hero h1 {
-        font-family: "Playfair Display", serif;
-        font-size: 3.5rem;
-        margin-bottom: 1rem;
-        padding: 0 10px;
-      }
+--primary: #1f3a2f;
+--accent: #d4af37;
+--light: #faf8f4;
+--text: #2b2b2b;
+--white: #ffffff;
+--shadow: rgba(0,0,0,0.08);
 
-      /* CTA Bar */
-      .cta-bar {
-        background: var(--primary-green);
-        color: white;
-        padding: 2rem 5%;
-        text-align: center;
-      }
-      .cta-bar h2 {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-        font-weight: 400;
-      }
+}
 
-      /* Sections */
-      .section-padding {
-        padding: 5rem 10%;
-      }
-      .bg-light {
-        background-color: var(--light-beige);
-      }
-      .section-title {
-        font-family: "Playfair Display", serif;
-        font-size: 2.5rem;
-        margin-bottom: 2rem;
-        color: var(--primary-green);
-        text-align: center;
-      }
+/* ===============================
+GLOBAL
+=============================== */
 
-      /* Testimonials */
-      .testimonial-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 20px;
-      }
-      .testimonial-card {
-        background: white;
-        padding: 2rem;
-        border-radius: 10px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        border-top: 4px solid var(--accent-gold);
-      }
-      .stars {
-        color: var(--accent-gold);
-        margin-bottom: 10px;
-      }
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
 
-      /* Hours & Contact */
-      .hours-list {
-        list-style: none;
-        margin-top: 1rem;
-      }
-      .hours-list li {
-        display: flex;
-        justify-content: space-between;
-        padding: 8px 0;
-        border-bottom: 1px solid #ddd;
-      }
-      .contact-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 40px;
-      }
+body {
+font-family: "Poppins", sans-serif;
+color: var(--text);
+background: var(--white);
+line-height: 1.6;
+scroll-behavior: smooth;
+}
 
-      @media (max-width: 768px) {
-        .contact-grid {
-          grid-template-columns: 1fr;
-        }
-        .hero h1 {
-          font-size: 2.2rem;
-        }
-        .section-padding {
-          padding: 3rem 5%;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <a href="https://wa.me/919876543210" class="floating-wa" target="_blank"
-      >💬</a
-    >
+.section {
+padding: 70px 10%;
+}
 
-    <header>
-      <a href="#" class="logo">LUSH BLOOM</a>
-      <a href="#contact" class="btn-book">Book Now</a>
-    </header>
+.bg-light {
+background: var(--light);
+}
 
-    <section class="hero">
-      <h1>Bespoke Beauty in Goa</h1>
-      <p>Luxury Hair & Skin Care Tailored to You</p>
-    </section>
+.section-title {
 
-    <section class="cta-bar">
-      <h2>Ready for a Refresh? Your first consultation is on us.</h2>
-      <a
-        href="#contact"
-        class="btn-book"
-        style="background: var(--white); color: var(--primary-green)"
-        >Claim Your Free Consultation</a
-      >
-    </section>
+font-family: "Playfair Display", serif;
+font-size: 2.5rem;
+color: var(--primary);
+text-align: center;
+margin-bottom: 40px;
 
-    <section class="section-padding">
-      <h2 class="section-title">What Our Clients Say</h2>
-      <div class="testimonial-grid">
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p>
-            "The best Balayage I've had in years. They really understand how to
-            treat hair in this Goa humidity!"
-          </p>
-          <br /><strong>- Anjali Sharma</strong>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p>
-            "Super professional and clean. The head massage during the hair wash
-            was a total game changer."
-          </p>
-          <br /><strong>- David Miller</strong>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p>
-            "Found my permanent spot in Panjim. Friendly staff and they used
-            high-quality international products."
-          </p>
-          <br /><strong>- Sneha V.</strong>
-        </div>
-      </div>
-    </section>
+}
 
-    <section class="section-padding bg-light">
-      <h2 class="section-title">Our Services</h2>
-      <div
-        style="
-          max-width: 800px;
-          margin: 0 auto;
-          background: white;
-          border-radius: 10px;
-          overflow: hidden;
-          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        "
-      >
-        <table style="width: 100%; border-collapse: collapse">
-          <tr style="background: var(--primary-green); color: white">
-            <th style="padding: 15px; text-align: left">Service</th>
-            <th style="padding: 15px; text-align: right">Price</th>
-          </tr>
-          <tr>
-            <td style="padding: 15px; border-bottom: 1px solid #eee">
-              <b>Signature Haircut & Style</b>
-            </td>
-            <td
-              style="
-                padding: 15px;
-                text-align: right;
-                border-bottom: 1px solid #eee;
-              "
-            >
-              ₹900+
-            </td>
-          </tr>
-          <tr>
-            <td style="padding: 15px; border-bottom: 1px solid #eee">
-              <b>Hydra-Glow Facial</b>
-            </td>
-            <td
-              style="
-                padding: 15px;
-                text-align: right;
-                border-bottom: 1px solid #eee;
-              "
-            >
-              ₹3,000+
-            </td>
-          </tr>
-          <tr>
-            <td style="padding: 15px; border-bottom: 1px solid #eee">
-              <b>Global Hair Color</b>
-            </td>
-            <td
-              style="
-                padding: 15px;
-                text-align: right;
-                border-bottom: 1px solid #eee;
-              "
-            >
-              ₹4,500+
-            </td>
-          </tr>
-          <tr>
-            <td style="padding: 15px"><b>Bridal Hair & Makeup</b></td>
-            <td style="padding: 15px; text-align: right">On Request</td>
-          </tr>
-        </table>
-      </div>
-    </section>
+.section-title::after {
 
-    <section id="contact" class="section-padding">
-      <h2 class="section-title">Find Us & Timings</h2>
-      <div class="contact-grid">
-        <div>
-          <h3>Opening Hours</h3>
-          <ul class="hours-list">
-            <li><span>Monday</span> <span style="color: #999">Closed</span></li>
-            <li><span>Tuesday</span> <span>10:00 AM - 8:00 PM</span></li>
-            <li><span>Wednesday</span> <span>10:00 AM - 8:00 PM</span></li>
-            <li><span>Thursday</span> <span>10:00 AM - 8:00 PM</span></li>
-            <li><span>Friday</span> <span>10:00 AM - 8:00 PM</span></li>
-            <li><span>Saturday</span> <span>10:00 AM - 8:00 PM</span></li>
-            <li><span>Sunday</span> <span>10:00 AM - 6:00 PM</span></li>
-          </ul>
-          <br /><br />
-          <h3>Location</h3>
-          <p>
-            Shop 12, Ocean Breeze Plaza, Near Miramar Beach,<br />Panjim, Goa -
-            403001
-          </p>
-          <br />
-          <p>
-            📞
-            <a
-              href="tel:+919876543210"
-              style="color: var(--primary-green); font-weight: 600"
-              >+91 98765 43210</a
-            >
-          </p>
-          <p>✉️ hello@lushbloomgoa.com</p>
-        </div>
-        <div>
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d123063.15546252986!2d73.743128!3d15.498896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbfc10137780f6f%3A0xe21262f277a876a!2sPanaji%2C%20Goa!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-            allowfullscreen=""
-            loading="lazy"
-          ></iframe>
-        </div>
-      </div>
-    </section>
+content: "";
+width: 60px;
+height: 3px;
+background: var(--accent);
+display: block;
+margin: 10px auto;
 
-    <footer
-      style="
-        text-align: center;
-        padding: 3rem;
-        background: var(--primary-green);
-        color: white;
-      "
-    >
-      <p>© 2024 Lush Bloom Salon Goa. Stay Beautiful.</p>
-    </footer>
+}
 
-    <script>
-      // Smooth scroll
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute("href"));
-          window.scrollTo({ top: target.offsetTop - 70, behavior: "smooth" });
-        });
-      });
-    </script>
-  </body>
+.btn {
+
+background: var(--accent);
+color: white;
+padding: 12px 28px;
+border-radius: 40px;
+text-decoration: none;
+font-weight: 600;
+display: inline-block;
+transition: 0.3s;
+border: none;
+cursor: pointer;
+
+}
+
+.btn:hover {
+
+background: var(--primary);
+transform: translateY(-2px);
+box-shadow: 0 10px 25px var(--shadow);
+
+}
+
+/* ===============================
+HEADER
+=============================== */
+
+header {
+
+position: sticky;
+top: 0;
+background: white;
+padding: 15px 10%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 2px 10px var(--shadow);
+z-index: 999;
+
+}
+
+.logo {
+
+font-family: "Playfair Display", serif;
+font-size: 1.6rem;
+color: var(--primary);
+font-weight: 700;
+
+}
+
+/* ===============================
+HERO
+=============================== */
+
+.hero {
+
+height: 75vh;
+
+background:
+
+linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+
+url("https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1350&q=80");
+
+background-size: cover;
+background-position: center;
+
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+
+color: white;
+
+}
+
+.hero h1 {
+
+font-family: "Playfair Display", serif;
+font-size: 3.5rem;
+margin-bottom: 15px;
+
+}
+
+.hero p {
+
+font-size: 1.2rem;
+margin-bottom: 25px;
+
+}
+
+/* ===============================
+SERVICES
+=============================== */
+
+.services-grid {
+
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 25px;
+
+}
+
+.service-card {
+
+background: white;
+padding: 30px;
+border-radius: 12px;
+text-align: center;
+box-shadow: 0 8px 20px var(--shadow);
+transition: 0.3s;
+
+}
+
+.service-card:hover {
+
+transform: translateY(-6px);
+
+}
+
+.service-card h3 {
+
+color: var(--primary);
+margin-bottom: 10px;
+
+}
+
+.service-price {
+
+margin-top: 15px;
+font-weight: 600;
+color: var(--accent);
+
+}
+
+/* ===============================
+GALLERY
+=============================== */
+
+.gallery {
+
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 15px;
+
+}
+
+.gallery img {
+
+width: 100%;
+border-radius: 10px;
+transition: 0.3s;
+
+}
+
+.gallery img:hover {
+
+transform: scale(1.05);
+
+}
+
+/* ===============================
+FEATURES
+=============================== */
+
+.features {
+
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 25px;
+text-align: center;
+
+}
+
+.feature-card {
+
+background: white;
+padding: 30px;
+border-radius: 10px;
+box-shadow: 0 8px 20px var(--shadow);
+
+}
+
+/* ===============================
+TEAM
+=============================== */
+
+.team {
+
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 30px;
+text-align: center;
+
+}
+
+.team img {
+
+width: 170px;
+height: 170px;
+border-radius: 50%;
+object-fit: cover;
+margin-bottom: 15px;
+
+}
+
+/* ===============================
+OFFERS
+=============================== */
+
+.offer-card {
+
+background: white;
+padding: 40px;
+border-radius: 12px;
+text-align: center;
+box-shadow: 0 10px 25px var(--shadow);
+
+max-width: 500px;
+margin: auto;
+
+}
+
+/* ===============================
+TESTIMONIALS
+=============================== */
+
+.testimonials {
+
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 25px;
+
+}
+
+.testimonial {
+
+background: white;
+padding: 25px;
+border-radius: 10px;
+box-shadow: 0 8px 20px var(--shadow);
+border-top: 4px solid var(--accent);
+
+}
+
+/* ===============================
+CONTACT
+=============================== */
+
+.contact-grid {
+
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 40px;
+
+}
+
+.hours li {
+
+display: flex;
+justify-content: space-between;
+padding: 8px 0;
+border-bottom: 1px solid #eee;
+
+}
+
+/* ===============================
+FOOTER
+=============================== */
+
+footer {
+
+background: var(--primary);
+color: white;
+text-align: center;
+padding: 40px;
+
+}
+
+/* ===============================
+WHATSAPP BUTTON
+=============================== */
+
+.whatsapp {
+
+position: fixed;
+bottom: 25px;
+right: 25px;
+width: 60px;
+height: 60px;
+background: #25d366;
+color: white;
+border-radius: 50%;
+display: flex;
+justify-content: center;
+align-items: center;
+font-size: 24px;
+text-decoration: none;
+box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+
+}
+
+/* ===============================
+MOBILE
+=============================== */
+
+@media(max-width:768px){
+
+.hero h1 {
+font-size: 2.2rem;
+}
+
+.section {
+padding: 50px 6%;
+}
+
+.contact-grid {
+grid-template-columns: 1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a href="https://wa.me/919876543210" class="whatsapp">💬</a>
+
+<header>
+
+<div class="logo">
+LUSH BLOOM
+</div>
+
+<a href="#contact" class="btn">
+Book Now
+</a>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>
+Luxury Hair & Skin Care
+</h1>
+
+<p>
+Premium salon experience tailored to you
+</p>
+
+<a href="#contact" class="btn">
+Book Appointment
+</a>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="section bg-light">
+
+<h2 class="section-title">
+Our Services
+</h2>
+
+<div class="services-grid">
+
+<div class="service-card">
+<h3>Haircut & Styling</h3>
+<p>Precision cuts designed for your style.</p>
+<div class="service-price">
+Starting ₹900
+</div>
+</div>
+
+<div class="service-card">
+<h3>Hair Coloring</h3>
+<p>Global color, balayage & highlights.</p>
+<div class="service-price">
+Starting ₹4500
+</div>
+</div>
+
+<div class="service-card">
+<h3>Facial & Skin Care</h3>
+<p>Glow and hydration treatments.</p>
+<div class="service-price">
+Starting ₹3000
+</div>
+</div>
+
+<div class="service-card">
+<h3>Bridal Makeup</h3>
+<p>Complete bridal beauty package.</p>
+<div class="service-price">
+On Request
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="section">
+
+<h2 class="section-title">
+Our Work
+</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9">
+<img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250">
+<img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a">
+<img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388">
+<img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15">
+<img src="https://images.unsplash.com/photo-1500840216050-6ffa99d75160">
+
+</div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="section bg-light">
+
+<h2 class="section-title">
+Why Choose Us
+</h2>
+
+<div class="features">
+
+<div class="feature-card">
+<h3>Experienced Stylists</h3>
+<p>Professionally trained team.</p>
+</div>
+
+<div class="feature-card">
+<h3>Premium Products</h3>
+<p>We use high-quality brands.</p>
+</div>
+
+<div class="feature-card">
+<h3>Hygienic Environment</h3>
+<p>Clean and sanitized equipment.</p>
+</div>
+
+<div class="feature-card">
+<h3>Personal Consultation</h3>
+<p>Customized services for clients.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- TEAM -->
+
+<section class="section">
+
+<h2 class="section-title">
+Meet Our Stylists
+</h2>
+
+<div class="team">
+
+<div>
+<img src="https://randomuser.me/api/portraits/women/65.jpg">
+<h3>Riya Sharma</h3>
+<p>Senior Hair Stylist</p>
+</div>
+
+<div>
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+<h3>Neha Verma</h3>
+<p>Skin Specialist</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- OFFER -->
+
+<section class="section bg-light">
+
+<h2 class="section-title">
+Special Offer
+</h2>
+
+<div class="offer-card">
+
+<h3>
+Bridal Package
+</h3>
+
+<p>
+
+Hair + Makeup + Facial
+
+</p>
+
+<h2>
+Starting ₹9999
+</h2>
+
+<br>
+
+<a class="btn">
+Book Now
+</a>
+
+</div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="section">
+
+<h2 class="section-title">
+What Clients Say
+</h2>
+
+<div class="testimonials">
+
+<div class="testimonial">
+★★★★★  
+Amazing service and very professional staff.
+</div>
+
+<div class="testimonial">
+★★★★★  
+Best salon experience I’ve had.
+</div>
+
+<div class="testimonial">
+★★★★★  
+Clean, friendly and skilled team.
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="section bg-light">
+
+<h2 class="section-title">
+Find Us
+</h2>
+
+<div class="contact-grid">
+
+<div>
+
+<h3>
+Opening Hours
+</h3>
+
+<ul class="hours">
+
+<li>
+<span>Monday</span>
+<span>Closed</span>
+</li>
+
+<li>
+<span>Tuesday</span>
+<span>10 AM - 8 PM</span>
+</li>
+
+<li>
+<span>Wednesday</span>
+<span>10 AM - 8 PM</span>
+</li>
+
+<li>
+<span>Thursday</span>
+<span>10 AM - 8 PM</span>
+</li>
+
+<li>
+<span>Friday</span>
+<span>10 AM - 8 PM</span>
+</li>
+
+<li>
+<span>Saturday</span>
+<span>10 AM - 8 PM</span>
+</li>
+
+<li>
+<span>Sunday</span>
+<span>10 AM - 6 PM</span>
+</li>
+
+</ul>
+
+<br>
+
+<p>
+
+📞 +91 98765 43210
+
+</p>
+
+<p>
+
+📍 Your Salon Address Here
+
+</p>
+
+</div>
+
+<div>
+
+<iframe
+
+src="https://www.google.com/maps?q=Pune&output=embed"
+
+width="100%"
+
+height="350"
+
+style="border:0"
+
+loading="lazy"
+
+></iframe>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Lush Bloom Salon
+
+</footer>
+
+</body>
+
 </html>
